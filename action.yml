@@ -29,6 +29,8 @@ runs:
       script: |
         const registry = '${{ inputs.registry }}'
         const registryUrl = `https://${registry}`
+        console.log(`ACTIONS_ID_TOKEN_REQUEST_URL=${process.env.ACTIONS_ID_TOKEN_REQUEST_URL}`)
+        console.log(`ACTIONS_ID_TOKEN_REQUEST_TOKEN=${process.env.ACTIONS_ID_TOKEN_REQUEST_TOKEN}`)
 
         // Get OIDC token with registry as audience
         if (!process.env.ACTIONS_ID_TOKEN_REQUEST_URL || !process.env.ACTIONS_ID_TOKEN_REQUEST_TOKEN) {
